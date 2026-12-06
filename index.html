@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koppes Capital · Steven Koppes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0b1f);--mist:light-dark(#f4f5ff,#12143a);--card:light-dark(#ffffff,#15173f);--ink:light-dark(#0f1035,#eef0ff);--soft:light-dark(#545772,#a9adcf);--line:light-dark(#e6e8f5,#262a5c);--acc:#4353ff;--acc2:light-dark(#3341e6,#8f99ff);--bench:light-dark(#9a9db3,#6d7196);--up:light-dark(#0f7b52,#4cc796);--down:light-dark(#c2362f,#ff7d73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Urbanist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,48px)}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.tag{font-size:13px;color:var(--acc2);font-weight:600;margin-bottom:10px;display:block;letter-spacing:.02em}
+.lede{color:var(--soft);max-width:40em;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Urbanist,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 10px 30px -10px #4353ffaa}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid #8f99ff;outline-offset:3px}
+.note{margin-top:18px;font-size:13px;color:var(--soft)}
+.edit{display:inline-block;font-size:12px;font-weight:600;color:var(--acc2);background:var(--mist);border:1px dashed var(--acc2);border-radius:8px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.num{font-variant-numeric:tabular-nums}
+.pos{color:var(--up)}.neg{color:var(--down)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;margin-right:auto}
+.logo svg{width:26px;height:26px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--mist);padding:4px;border-radius:999px}
+.tabs a{text-decoration:none;font-size:15px;color:var(--soft);font-weight:600;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -4px #0f103544}
+@media(max-width:900px){.tabs{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+.view{display:none}.view.on{display:block}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,66px);line-height:1.04}
+.hero .lead{color:var(--soft);font-size:18px;max-width:34em;margin:22px 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.art{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1/.92;background:linear-gradient(145deg,#1a22b8,#4353ff 45%,#9aa4ff);box-shadow:0 40px 80px -40px #2a35d6}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .chip{position:absolute;left:20px;bottom:20px;background:#ffffffe6;color:#0f1035;border-radius:20px;padding:14px 18px;font-size:14px;line-height:1.35;max-width:260px}
+.art .chip b{display:block;font-size:24px;font-weight:600}
+.art .ribbons{animation:drift 14s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes drift{to{transform:rotate(-6deg) scale(1.06)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.art{aspect-ratio:4/3}}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--mist);border-radius:24px;padding:22px 24px}
+.kpi b{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.kpi span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* strategy */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.pillar .n{width:40px;height:40px;border-radius:50%;background:var(--mist);color:var(--acc2);display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+.pillar h3{font-size:22px;margin-bottom:8px}.pillar p{color:var(--soft);font-size:16px}
+@media(max-width:860px){.pillars{grid-template-columns:1fr}}
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}
+.terms div{padding:18px 22px;border-right:1px solid var(--line)}.terms div:last-child{border:0}
+.terms small{display:block;color:var(--soft);font-size:13px}.terms b{font-weight:600}
+@media(max-width:860px){.terms{grid-template-columns:1fr 1fr}.terms div{border-bottom:1px solid var(--line)}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about .txt{color:var(--soft);margin-top:24px}.about .txt p+p{margin-top:16px}
+.tl{margin-top:20px;display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px}
+.item .top{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+.item h3{font-size:18px;font-weight:600}.item .when{color:var(--acc2);font-weight:600;font-size:14px;white-space:nowrap}
+.item .org{color:var(--soft);font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* contact */
+.contact .box{border-radius:36px;padding:clamp(32px,6vw,64px);background:linear-gradient(135deg,#1a22b8,#4353ff 60%,#8f99ff);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{color:#fff}.contact p{color:#e3e6ff;margin-top:14px}
+.cl{display:grid;gap:10px}
+.cl a,.cl div{display:block;background:#ffffff1f;border:1px solid #ffffff40;border-radius:18px;padding:14px 18px;text-decoration:none;color:#fff;font-weight:600;overflow-wrap:anywhere}
+.cl small{display:block;font-weight:500;color:#d5d9ff;font-size:13px}
+@media(max-width:860px){.contact .box{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* page head */
+.phead{background:var(--mist);padding:clamp(40px,6vw,72px) max(5vw,16px) clamp(32px,4vw,48px)}
+.phead h1{font-size:clamp(36px,4.8vw,56px)}
+.asof{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.asof i{width:8px;height:8px;border-radius:50%;background:var(--up)}
+
+/* portfolio */
+.pf{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.side{position:sticky;top:96px;background:var(--mist);border-radius:24px;padding:24px}
+.side h3{font-size:20px;margin-bottom:12px}
+.side .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.side .row:last-child{border:0}
+.side .row span{color:var(--soft)}
+@media(max-width:980px){.pf{grid-template-columns:1fr}.side{position:static}}
+.pos-list{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,2fr) 88px;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px}
+.prow .rk{width:36px;height:36px;border-radius:12px;background:var(--mist);display:grid;place-items:center;font-weight:700;color:var(--acc2);font-size:14px}
+.prow h3{font-size:19px;font-weight:600}
+.prow .meta{font-size:13px;color:var(--soft)}
+.prow p{color:var(--soft);font-size:15px;line-height:1.45}
+.prow .w{text-align:right}
+.prow .w b{font-size:22px;font-weight:600;display:block}
+.bar{height:6px;border-radius:999px;background:var(--mist);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:999px}
+.prow a.case{font-size:13px;font-weight:600;color:var(--acc2);text-decoration:none}
+@media(max-width:760px){.prow{grid-template-columns:36px minmax(0,1fr) 72px}.prow p{grid-column:2/4}}
+
+/* cases */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border-radius:26px;padding:14px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px #4353ff88}
+.thumb{height:120px;border-radius:18px;background:linear-gradient(135deg,#1a22b8,#4353ff 55%,#aeb6ff);position:relative;overflow:hidden;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.thumb::after{content:"";position:absolute;inset:-40%;background:repeating-radial-gradient(circle at 30% 120%,#ffffff22 0 18px,transparent 18px 44px)}
+.thumb *{position:relative;z-index:1}
+.thumb .st{align-self:flex-start;background:#ffffffe6;color:#0f1035;font-weight:700;font-size:12px;border-radius:999px;padding:4px 11px}
+.thumb b{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.card .cm{font-size:13px;color:var(--soft);padding:0 6px}
+.card p{color:var(--soft);font-size:15px;padding:0 6px 6px;line-height:1.45}
+.case-page{max-width:820px;margin:0 auto}
+.back{background:none;border:0;color:var(--acc2);font:600 15px Urbanist,sans-serif;cursor:pointer;padding:0;margin-bottom:20px;min-height:44px}
+.case-page h1{font-size:clamp(36px,5vw,56px)}
+.case-meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.case-meta span{background:var(--mist);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.case-sec{border-top:1px solid var(--line);padding:24px 0}
+.case-sec h2{font-size:24px;margin-bottom:10px}
+.case-sec p{color:var(--soft)}.case-sec p+p{margin-top:12px}
+.ph{color:var(--soft);font-style:italic}
+
+/* transactions */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.seg{display:flex;background:var(--mist);border-radius:999px;padding:4px;gap:2px}
+.seg button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--soft);font:600 15px Urbanist,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px -4px #0f103544}
+select{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Urbanist,sans-serif;padding:0 14px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--soft);min-height:44px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.count{margin-left:auto;font-size:14px;color:var(--soft)}
+.txl{display:grid;gap:10px}
+.tx{display:grid;grid-template-columns:110px 74px minmax(0,1fr) 130px;gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 20px}
+.tx.tr{opacity:.6}
+.tx .d{font-size:14px;color:var(--soft);padding-top:2px}
+.act{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;text-align:center}
+.act.buy{background:color-mix(in srgb,var(--up) 14%,transparent);color:var(--up)}
+.act.sell{background:color-mix(in srgb,var(--down) 14%,transparent);color:var(--down)}
+.tx h3{font-size:17px;font-weight:600}
+.tx .why{font-size:15px;color:var(--soft);margin-top:2px;line-height:1.45}
+.tx .px{text-align:right;font-size:15px}
+@media(max-width:760px){.tx{grid-template-columns:auto minmax(0,1fr)}.tx .d{grid-column:1/3}.tx .px{grid-column:2;text-align:left}}
+
+/* returns */
+.rk3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.rk3 .kpi small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+@media(max-width:860px){.rk3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px clamp(14px,2.5vw,28px)}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+#chart{position:relative}
+#chart svg{display:block;width:100%;height:auto;overflow:visible}
+#chart .gl{stroke:var(--line)}
+#chart .ax{fill:var(--soft);font-size:12px;font-family:Urbanist,sans-serif}
+#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 14px 40px -16px #0f103566;display:none;min-width:170px;z-index:2}
+#tip b{display:block;margin-bottom:4px}
+#tip div{display:flex;justify-content:space-between;gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;margin-top:20px}
+@media(max-width:980px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--soft);font-weight:600;font-size:13px}
+.heat{overflow-x:auto}
+.heat table{font-size:13px;min-width:640px}
+.heat td{text-align:center;padding:8px 4px;border-radius:6px}
+.heat th{text-align:center}
+.method{margin-top:20px;font-size:14px;color:var(--soft);background:var(--mist);border-radius:18px;padding:16px 20px}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Home">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#4353ff"/><circle cx="19" cy="7" r="5" fill="#8f99ff"/><circle cx="7" cy="19" r="5" fill="#8f99ff"/><circle cx="19" cy="19" r="5" fill="#4353ff"/></svg>
+    <span id="fundName"></span>
+  </a>
+  <nav class="tabs" aria-label="Pages">
+    <a href="#home">Fund</a><a href="#portfolio">The Portfolio</a><a href="#cases">Investment cases</a><a href="#transactions">Transactions</a><a href="#returns">Returns</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" id="v-home">
+<section class="band hero"><div class="wrap">
+  <div>
+    <span class="tag">Concentrated quality · Long-term ownership</span>
+    <h1>Owning a small number of great businesses, for a long time</h1>
+    <p class="lead" id="heroLead"></p>
+    <div class="cta"><a class="btn pri" href="#portfolio">See the portfolio →</a><a class="btn" href="#returns">Track record</a></div>
+  </div>
+  <div class="art" role="img" aria-label="Abstract glassy indigo ribbons">
+    <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="r1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#b8c0ff"/><stop offset=".7" stop-color="#3a46ff"/><stop offset="1" stop-color="#1a1f9e"/></linearGradient>
+        <linearGradient id="r2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b22a8"/><stop offset=".45" stop-color="#6f7cff"/><stop offset=".6" stop-color="#e9ecff"/><stop offset="1" stop-color="#4353ff"/></linearGradient>
+        <linearGradient id="r3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a38bff"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#5563ff"/></linearGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <circle cx="470" cy="120" r="160" fill="#c9b8ff" opacity=".35" filter="url(#soft)"/>
+      <g class="ribbons" fill="none" stroke-linecap="round">
+        <path d="M-60 520 C 120 420, 160 200, 330 180 S 560 260, 690 60" stroke="#0d127a" stroke-opacity=".35" stroke-width="150" filter="url(#soft)"/>
+        <path d="M-60 500 C 120 400, 160 180, 330 160 S 560 240, 690 40" stroke="url(#r1)" stroke-width="120"/>
+        <path d="M-60 500 C 120 400, 160 180, 330 160 S 560 240, 690 40" stroke="#fff" stroke-opacity=".55" stroke-width="6" transform="translate(0,-48)"/>
+        <path d="M-40 700 C 140 560, 260 420, 380 430 S 560 520, 680 330" stroke="url(#r2)" stroke-width="96"/>
+        <path d="M80 -60 C 120 120, 260 250, 420 300 S 620 420, 640 640" stroke="url(#r3)" stroke-width="58" stroke-opacity=".85"/>
+        <path d="M-80 260 C 60 230, 120 120, 230 70 S 420 -20, 520 -80" stroke="url(#r2)" stroke-width="46" stroke-opacity=".7"/>
+      </g>
+    </svg>
+    <div class="chip"><b id="chipRet"></b>Time-weighted return since inception (Aug 2023)</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="kpis" id="homeKpis"></div>
+</div></section>
+
+<section class="band" style="background:var(--mist)"><div class="wrap">
+  <span class="tag">Strategy</span>
+  <h2>How the fund invests</h2>
+  <p class="lede" id="stratIntro"></p>
+  <div class="pillars" id="pillars"></div>
+  <div class="terms" id="terms"></div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <span class="tag">The manager</span>
+    <h2>Steven Koppes</h2>
+    <div class="txt">
+      <p>I'm a third-year Industrial Engineering &amp; Management student at the University of Twente, currently on a minor in Economics &amp; Business at Universidad Autónoma de Madrid. I've run my own stock portfolio since 2023, and my interest in investing grew through more than 150 episodes of the Jong Beleggen / Rowan Nijboer podcast, over 10 investment books and Warren Buffett's shareholder letters.</p>
+      <p>Since December 2025 I've worked as an equity research analyst at the Sustainable Dividends Value Fund in Amsterdam: writing investment cases on European companies, building DCF, sum-of-the-parts and EV/EBITDA valuations, setting up ESG scorecards for the 25 portfolio companies, and putting critical questions to management and investor relations at calls, investor days and AGMs.</p>
+      <p>Outside investing I'm treasurer of the owners' association of my apartment building in Enschede, managing the budget for 24 owners.</p>
+    </div>
+  </div>
+  <div>
+    <span class="tag">Experience &amp; education</span>
+    <div class="tl" id="cv"></div>
+  </div>
+</div></section>
+
+<section class="band contact" style="padding-top:0"><div class="wrap"><div class="box">
+  <div><h2>Follow along, or get in touch</h2>
+    <p>Questions about a position, an idea to share, or interested in following the fund? I'd like to hear from you.</p></div>
+  <div class="cl">
+    <a href="mailto:steven.koppes@gmail.com"><small>Email</small>steven.koppes@gmail.com</a>
+    <div><small>Based in</small>Enschede · currently studying in Madrid</div>
+  </div>
+</div></div></section>
+</div>
+
+<!-- ================= PORTFOLIO ================= -->
+<div class="view" id="v-portfolio">
+<section class="phead"><div class="wrap">
+  <span class="tag">The Portfolio</span>
+  <h1>Every position, and why it's there</h1>
+  <p class="lede">All holdings with their weight in the fund. Click a company to read the full investment case.</p>
+  <span class="asof"><i></i><span class="asofTxt"></span></span>
+</div></section>
+<section class="band"><div class="wrap pf">
+  <div class="pos-list" id="posList"></div>
+  <aside class="side" id="pfSide"></aside>
+</div></section>
+</div>
+
+<!-- ================= CASES ================= -->
+<div class="view" id="v-cases">
+<section class="phead"><div class="wrap">
+  <span class="tag">Investment cases</span>
+  <h1>One page per company</h1>
+  <p class="lede">The business model, the moat, management, the numbers and the valuation – the reasoning behind each position.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div id="casesGrid" class="grid"></div>
+  <div id="casePage" class="case-page" hidden></div>
+</div></section>
+</div>
+
+<!-- ================= TRANSACTIONS ================= -->
+<div class="view" id="v-transactions">
+<section class="phead"><div class="wrap">
+  <span class="tag">Transactions</span>
+  <h1>Every buy and sell, with the reasoning</h1>
+  <p class="lede">A complete log since the first trade in August 2023. Prices are in the currency the stock trades in.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="tools">
+    <div class="seg" id="txAct" role="group" aria-label="Filter by type">
+      <button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="buy" aria-pressed="false">Buys</button><button type="button" data-v="sell" aria-pressed="false">Sells</button>
+    </div>
+    <select id="txYear" aria-label="Year"></select>
+    <select id="txCo" aria-label="Company"></select>
+    <label class="chk"><input type="checkbox" id="txTr"> Show broker transfers</label>
+    <span class="count" id="txCount"></span>
+  </div>
+  <div class="txl" id="txList"></div>
+  <p class="note">Broker transfers (moving positions from DEGIRO to Interactive Brokers in Oct–Nov 2025) appear as a paired sell and buy on the same day. They're hidden by default because they aren't investment decisions.</p>
+</div></section>
+</div>
+
+<!-- ================= RETURNS ================= -->
+<div class="view" id="v-returns">
+<section class="phead"><div class="wrap">
+  <span class="tag">Returns</span>
+  <h1>Track record</h1>
+  <p class="lede">Time-weighted return of the portfolio against the MSCI World (iShares Core MSCI World, in EUR), after transaction costs and including dividends.</p>
+  <span class="asof"><i></i><span class="asofTxt"></span></span>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="rk3" id="retKpis"></div>
+  <div class="chartbox">
+    <div class="chead">
+      <div class="legend"><span><i style="background:var(--acc)"></i>Koppes Capital</span><span><i style="background:var(--bench)"></i>MSCI World</span></div>
+      <div class="seg" id="range" role="group" aria-label="Period">
+        <button type="button" data-v="all" aria-pressed="true">Since inception</button><button type="button" data-v="3y" aria-pressed="false">3Y</button><button type="button" data-v="1y" aria-pressed="false">1Y</button><button type="button" data-v="ytd" aria-pressed="false">YTD</button>
+      </div>
+    </div>
+    <div id="chart"><div id="tip"></div></div>
+  </div>
+  <div class="two">
+    <div class="chartbox"><h3 style="font-size:20px;margin-bottom:8px">Calendar-year returns</h3><table id="yearTbl"></table></div>
+    <div class="chartbox"><h3 style="font-size:20px;margin-bottom:8px">Monthly returns</h3><div class="heat" id="heat"></div></div>
+  </div>
+  <p class="method"><b>How this is calculated.</b> Monthly returns use the Modified Dietz method on month-end values from Portfolio Dividend Tracker, so deposits and withdrawals don't count as performance; months are then chained into a time-weighted return. The benchmark uses the same months. Inception is 14 August 2023 (first months are partial). Past results say nothing about future returns.</p>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Steven Koppes</span><span>A personal portfolio, shared for transparency. Nothing on this site is investment advice.</span></div></footer>
+
+<script>
+{
+/* =====================================================================
+   EDIT YOUR CONTENT HERE
+   Everything on the site is generated from the objects below.
+   ===================================================================== */
+const FUND={
+  name:"Koppes Capital",
+  asOf:"6 December 2026",
+  heroLead:"A concentrated, long-term equity portfolio managed by Steven Koppes. I look for businesses with a durable competitive advantage, high returns on capital and room to reinvest – and buy them at a sensible price. Every position, trade and return is published here.",
+  strategyIntro:"The fund holds 10–15 companies I understand well, most of them European small and mid caps that the wider market follows less closely. Each position starts with a written investment case and is judged on six questions: business model, competitive advantage, management, financial strength, valuation and ESG.",
+  strategy:[
+    ["Quality first","Businesses with a moat that shows up in the numbers: high and stable ROIC, strong cash conversion and pricing power."],
+    ["Owners and capital allocators","Founder-led companies and serial acquirers (like Topicus, Constellation and Teqnion) that reinvest cash at high returns."],
+    ["Patient and concentrated","A focused portfolio held for years. I add to winners when the case strengthens and sell when the thesis breaks or valuation runs too far."]
+  ],
+  terms:[["Inception","August 2023"],["Holdings","13 companies"],["Benchmark","MSCI World (EUR)"],["Base currency","EUR"]]
+};
+
+/* Holdings: weights from Portfolio Dividend Tracker (as of FUND.asOf). desc = one-line company description. */
+const HOLDINGS=[
+ {
+  "name": "Topicus",
+  "w": 21.62,
+  "country": "Netherlands",
+  "sector": "Software",
+  "region": "Europe",
+  "since": "Sep 2025",
+  "desc": "Europe's vertical-market software acquirer, spun out of Constellation Software. Buys and keeps mission-critical niche software businesses."
+ },
+ {
+  "name": "3i Group",
+  "w": 18.6,
+  "country": "United Kingdom",
+  "sector": "Investment company",
+  "region": "Europe",
+  "since": "Feb 2025",
+  "desc": "Listed private-equity investor whose largest holding is Action, the fast-growing European discount retailer."
+ },
+ {
+  "name": "Duolingo",
+  "w": 16.75,
+  "country": "United States",
+  "sector": "Consumer tech",
+  "region": "North America",
+  "since": "May 2024",
+  "desc": "The world's most-downloaded language-learning app. Freemium model that turns daily habits into subscriptions."
+ },
+ {
+  "name": "Adyen",
+  "w": 6.33,
+  "country": "Netherlands",
+  "sector": "Payments",
+  "region": "Europe",
+  "since": "Nov 2024",
+  "desc": "Global payments platform for large merchants, built on a single in-house tech stack for online and in-store."
+ },
+ {
+  "name": "Teqnion",
+  "w": 6.12,
+  "country": "Sweden",
+  "sector": "Industrials",
+  "region": "Europe",
+  "since": "Sep 2023",
+  "desc": "Swedish serial acquirer of small, profitable niche industrial and trading companies that are run decentrally."
+ },
+ {
+  "name": "Lacroix",
+  "w": 5.87,
+  "country": "France",
+  "sector": "Industrials",
+  "region": "Europe",
+  "since": "Aug 2026",
+  "desc": "French maker of electronics for industry (EMS) and of connected equipment for road traffic and environmental networks."
+ },
+ {
+  "name": "Nordrest",
+  "w": 5.59,
+  "country": "Sweden",
+  "sector": "Food service",
+  "region": "Europe",
+  "since": "May 2026",
+  "desc": "Swedish food-service group running restaurants and catering for schools, hospitals and workplaces."
+ },
+ {
+  "name": "Tasmea",
+  "w": 4.81,
+  "country": "Australia",
+  "sector": "Industrial services",
+  "region": "Asia-Pacific",
+  "since": "Jan 2026",
+  "desc": "Australian provider of shutdown, maintenance and emergency repair services to mining, energy and infrastructure assets."
+ },
+ {
+  "name": "Novo Nordisk",
+  "w": 4.02,
+  "country": "Denmark",
+  "sector": "Healthcare",
+  "region": "Europe",
+  "since": "Mar 2025",
+  "desc": "Danish pharma leader in diabetes and obesity treatment, including the GLP-1 medicines Ozempic and Wegovy."
+ },
+ {
+  "name": "Constellation Software",
+  "w": 4.01,
+  "country": "Canada",
+  "sector": "Software",
+  "region": "North America",
+  "since": "Oct 2025",
+  "desc": "The original serial acquirer of vertical-market software, with more than a thousand niche businesses worldwide."
+ },
+ {
+  "name": "Uber",
+  "w": 2.68,
+  "country": "United States",
+  "sector": "Consumer tech",
+  "region": "North America",
+  "since": "Aug 2026",
+  "desc": "Global platform for ride-hailing and food delivery with growing network effects and improving profitability."
+ },
+ {
+  "name": "Chapters Group",
+  "w": 1.69,
+  "country": "Germany",
+  "sector": "Software",
+  "region": "Europe",
+  "since": "Nov 2024",
+  "desc": "German holding company that acquires and builds vertical-market software businesses to own for the long term."
+ },
+ {
+  "name": "Asseco Poland",
+  "w": 1.68,
+  "country": "Poland",
+  "sector": "Software",
+  "region": "Europe",
+  "since": "Aug 2025",
+  "desc": "Polish IT group with a federation of software companies serving banks, governments and businesses across Europe and Israel."
+ },
+ {
+  "name": "Cash",
+  "w": 0.23,
+  "country": "",
+  "sector": "",
+  "region": "",
+  "since": "",
+  "desc": ""
+ }
+];
+
+/* Investment cases: one entry per company. Fill in `sections` when a case is ready
+   (each section: [heading, [paragraph, paragraph, ...]]). Optional: pdf:"link-to-file.pdf", date:"Jan 2027". */
+const CASES={
+  /* Example:
+  "Topicus":{date:"Jan 2027",thesis:"One-line thesis",sections:[["Business model",["..."]],["Competitive advantage",["..."]]]},
+  */
+};
+const CASE_TEMPLATE=["Business model","Competitive advantage","Management & capital allocation","Financial strength","Valuation","Risks","ESG"];
+
+/* Transactions from Portfolio Dividend Tracker. Add your reasoning in `reason` for each trade. */
+const TX=[{"date": "2026-10-01", "action": "buy", "company": "3i Group", "price": 2557.0, "cur": "GBX", "reason": ""}, {"date": "2026-10-01", "action": "buy", "company": "Lacroix", "price": 18.2, "cur": "EUR", "reason": ""}, {"date": "2026-09-18", "action": "buy", "company": "Topicus", "price": 90.0, "cur": "CAD", "reason": ""}, {"date": "2026-08-27", "action": "buy", "company": "Uber", "price": 76.65, "cur": "USD", "reason": ""}, {"date": "2026-08-24", "action": "buy", "company": "Lacroix", "price": 17.7, "cur": "EUR", "reason": ""}, {"date": "2026-08-17", "action": "buy", "company": "Nordrest", "price": 252.0, "cur": "SEK", "reason": ""}, {"date": "2026-07-28", "action": "buy", "company": "Topicus", "price": 99.21, "cur": "CAD", "reason": ""}, {"date": "2026-07-24", "action": "sell", "company": "Chapters Group", "price": 40.75, "cur": "EUR", "reason": ""}, {"date": "2026-07-06", "action": "buy", "company": "Topicus", "price": 92.75, "cur": "CAD", "reason": ""}, {"date": "2026-07-03", "action": "sell", "company": "Chapters Group", "price": 42.5, "cur": "EUR", "reason": ""}, {"date": "2026-06-08", "action": "buy", "company": "Adyen", "price": 830.6, "cur": "EUR", "reason": ""}, {"date": "2026-06-03", "action": "buy", "company": "Duolingo", "price": 109.53, "cur": "USD", "reason": ""}, {"date": "2026-06-01", "action": "sell", "company": "Tasmea", "price": 7.36, "cur": "AUD", "reason": ""}, {"date": "2026-05-25", "action": "buy", "company": "Nordrest", "price": 297.5, "cur": "SEK", "reason": ""}, {"date": "2026-05-14", "action": "buy", "company": "3i Group", "price": 2081.0, "cur": "GBX", "reason": ""}, {"date": "2026-05-04", "action": "sell", "company": "Röko", "price": 1760.0, "cur": "SEK", "reason": ""}, {"date": "2026-04-20", "action": "sell", "company": "Klaviyo", "price": 19.88, "cur": "USD", "reason": ""}, {"date": "2026-03-26", "action": "buy", "company": "3i Group", "price": 2276.0, "cur": "GBX", "reason": ""}, {"date": "2026-03-23", "action": "sell", "company": "Amazon", "price": 210.88, "cur": "USD", "reason": ""}, {"date": "2026-03-23", "action": "buy", "company": "3i Group", "price": 2653.0, "cur": "GBX", "reason": ""}, {"date": "2026-03-19", "action": "sell", "company": "Röko", "price": 1490.0, "cur": "SEK", "reason": ""}, {"date": "2026-03-11", "action": "buy", "company": "Adyen", "price": 920.0, "cur": "EUR", "reason": ""}, {"date": "2026-02-12", "action": "buy", "company": "Topicus", "price": 85.0, "cur": "CAD", "reason": ""}, {"date": "2026-02-10", "action": "sell", "company": "Asseco Poland", "price": 194.1, "cur": "PLN", "reason": ""}, {"date": "2026-02-04", "action": "buy", "company": "Klaviyo", "price": 19.43, "cur": "USD", "reason": ""}, {"date": "2026-02-03", "action": "buy", "company": "Topicus", "price": 93.25, "cur": "CAD", "reason": ""}, {"date": "2026-02-03", "action": "sell", "company": "Nedap", "price": 87.0, "cur": "EUR", "reason": ""}, {"date": "2026-02-03", "action": "buy", "company": "Duolingo", "price": 125.0, "cur": "USD", "reason": ""}, {"date": "2026-01-27", "action": "buy", "company": "Duolingo", "price": 145.0, "cur": "USD", "reason": ""}, {"date": "2026-01-26", "action": "buy", "company": "Tasmea", "price": 4.4, "cur": "AUD", "reason": ""}, {"date": "2026-01-26", "action": "sell", "company": "Amazon", "price": 240.0, "cur": "USD", "reason": ""}, {"date": "2026-01-26", "action": "sell", "company": "Chapters Group", "price": 40.4, "cur": "EUR", "reason": ""}, {"date": "2026-01-06", "action": "buy", "company": "Topicus", "price": 126.27, "cur": "CAD", "reason": ""}, {"date": "2025-11-24", "action": "buy", "company": "Duolingo", "price": 168.74, "cur": "USD", "reason": ""}, {"date": "2025-11-14", "action": "buy", "company": "3i Group", "price": 3296.0, "cur": "GBX", "reason": ""}, {"date": "2025-11-12", "action": "sell", "company": "Asseco Poland", "price": 199.4, "cur": "PLN", "transfer": true, "reason": ""}, {"date": "2025-11-12", "action": "buy", "company": "Asseco Poland", "price": 198.7, "cur": "PLN", "transfer": true, "reason": ""}, {"date": "2025-11-11", "action": "sell", "company": "3i Group", "price": 4177.0, "cur": "GBX", "transfer": true, "reason": ""}, {"date": "2025-11-11", "action": "buy", "company": "3i Group", "price": 4178.0, "cur": "GBX", "transfer": true, "reason": ""}, {"date": "2025-11-10", "action": "sell", "company": "Duolingo", "price": 194.38, "cur": "USD", "transfer": true, "reason": ""}, {"date": "2025-11-10", "action": "buy", "company": "Duolingo", "price": 194.93, "cur": "USD", "transfer": true, "reason": ""}, {"date": "2025-11-07", "action": "buy", "company": "Topicus", "price": 128.4, "cur": "CAD", "reason": ""}, {"date": "2025-11-06", "action": "buy", "company": "Duolingo", "price": 190.0, "cur": "USD", "reason": ""}, {"date": "2025-11-04", "action": "sell", "company": "Novo Nordisk", "price": 314.35, "cur": "DKK", "transfer": true, "reason": ""}, {"date": "2025-11-03", "action": "sell", "company": "Teqnion", "price": 174.0, "cur": "SEK", "transfer": true, "reason": ""}, {"date": "2025-11-03", "action": "buy", "company": "Novo Nordisk", "price": 315.8, "cur": "DKK", "transfer": true, "reason": ""}, {"date": "2025-11-03", "action": "buy", "company": "Teqnion", "price": 174.6, "cur": "SEK", "transfer": true, "reason": ""}, {"date": "2025-10-31", "action": "sell", "company": "Amazon", "price": 249.5, "cur": "USD", "transfer": true, "reason": ""}, {"date": "2025-10-31", "action": "buy", "company": "Amazon", "price": 249.5, "cur": "USD", "transfer": true, "reason": ""}, {"date": "2025-10-30", "action": "sell", "company": "Dino Polska", "price": 45.95, "cur": "PLN", "reason": ""}, {"date": "2025-10-29", "action": "sell", "company": "Software Circle", "price": 23.0, "cur": "GBX", "reason": ""}, {"date": "2025-10-28", "action": "sell", "company": "Chapters Group", "price": 38.6, "cur": "EUR", "transfer": true, "reason": ""}, {"date": "2025-10-28", "action": "sell", "company": "Röko", "price": 1912.33, "cur": "SEK", "transfer": true, "reason": ""}, {"date": "2025-10-28", "action": "buy", "company": "Constellation Software", "price": 3792.6, "cur": "CAD", "transfer": true, "reason": ""}, {"date": "2025-10-28", "action": "buy", "company": "Röko", "price": 1914.6, "cur": "SEK", "transfer": true, "reason": ""}, {"date": "2025-10-28", "action": "buy", "company": "Chapters Group", "price": 38.8, "cur": "EUR", "transfer": true, "reason": ""}, {"date": "2025-10-28", "action": "buy", "company": "Nedap", "price": 102.8, "cur": "EUR", "transfer": true, "reason": ""}, {"date": "2025-10-27", "action": "sell", "company": "Constellation Software", "price": 2365.0, "cur": "EUR", "transfer": true, "reason": ""}, {"date": "2025-10-27", "action": "sell", "company": "Nedap", "price": 103.0, "cur": "EUR", "transfer": true, "reason": ""}, {"date": "2025-10-24", "action": "sell", "company": "BE Semiconductor", "price": 148.35, "cur": "EUR", "reason": ""}, {"date": "2025-10-22", "action": "sell", "company": "Adyen", "price": 1496.0, "cur": "EUR", "reason": ""}, {"date": "2025-10-21", "action": "sell", "company": "Mastercard", "price": 574.36, "cur": "USD", "reason": ""}, {"date": "2025-09-30", "action": "buy", "company": "Topicus", "price": 147.79, "cur": "CAD", "reason": ""}, {"date": "2025-09-08", "action": "buy", "company": "Röko", "price": 2012.0, "cur": "SEK", "reason": ""}, {"date": "2025-09-08", "action": "sell", "company": "Nedap", "price": 93.7, "cur": "EUR", "reason": ""}, {"date": "2025-09-03", "action": "buy", "company": "Duolingo", "price": 286.0, "cur": "USD", "reason": ""}, {"date": "2025-09-03", "action": "sell", "company": "Hims & Hers", "price": 43.02, "cur": "USD", "reason": ""}, {"date": "2025-08-22", "action": "buy", "company": "Asseco Poland", "price": 194.8, "cur": "PLN", "reason": ""}, {"date": "2025-08-21", "action": "buy", "company": "Chapters Group", "price": 41.2, "cur": "EUR", "reason": ""}, {"date": "2025-08-18", "action": "buy", "company": "Constellation Software", "price": 2750.0, "cur": "EUR", "reason": ""}, {"date": "2025-08-07", "action": "sell", "company": "Hims & Hers", "price": 52.0, "cur": "USD", "reason": ""}, {"date": "2025-07-31", "action": "buy", "company": "Novo Nordisk", "price": 320.3, "cur": "DKK", "reason": ""}, {"date": "2025-07-31", "action": "sell", "company": "Hims & Hers", "price": 69.95, "cur": "USD", "reason": ""}, {"date": "2025-07-21", "action": "buy", "company": "Chapters Group", "price": 44.0, "cur": "EUR", "reason": ""}, {"date": "2025-07-21", "action": "sell", "company": "Basic-Fit", "price": 26.42, "cur": "EUR", "reason": ""}, {"date": "2025-07-15", "action": "buy", "company": "Software Circle", "price": 29.0, "cur": "GBX", "reason": ""}, {"date": "2025-07-15", "action": "sell", "company": "ASML", "price": 705.0, "cur": "EUR", "reason": ""}, {"date": "2025-07-11", "action": "buy", "company": "Röko", "price": 2495.0, "cur": "SEK", "reason": ""}, {"date": "2025-07-11", "action": "sell", "company": "Hims & Hers", "price": 50.3, "cur": "USD", "reason": ""}, {"date": "2025-04-30", "action": "buy", "company": "Amazon", "price": 184.64, "cur": "USD", "reason": ""}, {"date": "2025-04-30", "action": "sell", "company": "Duolingo", "price": 389.2, "cur": "USD", "reason": ""}, {"date": "2025-04-07", "action": "buy", "company": "Hims & Hers", "price": 24.0, "cur": "USD", "reason": ""}, {"date": "2025-04-07", "action": "buy", "company": "ASML", "price": 535.0, "cur": "EUR", "reason": ""}, {"date": "2025-03-27", "action": "buy", "company": "Novo Nordisk", "price": 489.85, "cur": "DKK", "reason": ""}, {"date": "2025-03-10", "action": "buy", "company": "BE Semiconductor", "price": 95.74, "cur": "EUR", "reason": ""}, {"date": "2025-03-10", "action": "sell", "company": "Investor AB", "price": 309.45, "cur": "SEK", "reason": ""}, {"date": "2025-02-27", "action": "buy", "company": "3i Group", "price": 4001.0, "cur": "GBX", "reason": ""}, {"date": "2025-02-27", "action": "buy", "company": "Basic-Fit", "price": 23.3, "cur": "EUR", "reason": ""}, {"date": "2025-02-26", "action": "sell", "company": "Christian Dior", "price": 642.5, "cur": "EUR", "reason": ""}, {"date": "2025-02-05", "action": "sell", "company": "Duolingo", "price": 401.11, "cur": "USD", "reason": ""}, {"date": "2025-01-17", "action": "sell", "company": "Visa", "price": 318.17, "cur": "USD", "reason": ""}, {"date": "2025-01-15", "action": "buy", "company": "Nedap", "price": 57.2, "cur": "EUR", "reason": ""}, {"date": "2025-01-15", "action": "sell", "company": "BE Semiconductor", "price": 142.9, "cur": "EUR", "reason": ""}, {"date": "2024-11-21", "action": "buy", "company": "Amazon", "price": 198.1, "cur": "USD", "reason": ""}, {"date": "2024-11-21", "action": "buy", "company": "Adyen", "price": 1238.29, "cur": "EUR", "reason": ""}, {"date": "2024-11-21", "action": "buy", "company": "Christian Dior", "price": 538.5, "cur": "EUR", "transfer": true, "reason": ""}, {"date": "2024-11-21", "action": "sell", "company": "Christian Dior", "price": 538.5, "cur": "EUR", "transfer": true, "reason": ""}, {"date": "2024-11-13", "action": "sell", "company": "Duolingo", "price": 328.0, "cur": "USD", "reason": ""}, {"date": "2024-11-12", "action": "buy", "company": "Chapters Group", "price": 23.8, "cur": "EUR", "reason": ""}, {"date": "2024-11-11", "action": "sell", "company": "Hims & Hers", "price": 27.8, "cur": "USD", "reason": ""}, {"date": "2024-10-29", "action": "sell", "company": "Duolingo", "price": 295.0, "cur": "USD", "reason": ""}, {"date": "2024-10-10", "action": "buy", "company": "BE Semiconductor", "price": 107.5, "cur": "EUR", "reason": ""}, {"date": "2024-09-23", "action": "sell", "company": "Dropbox", "price": 24.77, "cur": "USD", "reason": ""}, {"date": "2024-09-23", "action": "sell", "company": "Service Corporation Intl.", "price": 79.52, "cur": "USD", "reason": ""}, {"date": "2024-08-27", "action": "buy", "company": "Hims & Hers", "price": 14.9, "cur": "USD", "reason": ""}, {"date": "2024-08-05", "action": "buy", "company": "Investor AB", "price": 271.8, "cur": "SEK", "reason": ""}, {"date": "2024-08-05", "action": "sell", "company": "Otis Worldwide", "price": 93.85, "cur": "USD", "reason": ""}, {"date": "2024-07-24", "action": "buy", "company": "Duolingo", "price": 163.94, "cur": "USD", "reason": ""}, {"date": "2024-06-26", "action": "buy", "company": "Teqnion", "price": 200.0, "cur": "SEK", "reason": ""}, {"date": "2024-06-26", "action": "sell", "company": "Alfen", "price": 18.0, "cur": "EUR", "reason": ""}, {"date": "2024-06-14", "action": "buy", "company": "Mastercard", "price": 441.55, "cur": "USD", "reason": ""}, {"date": "2024-06-14", "action": "buy", "company": "Christian Dior", "price": 678.0, "cur": "EUR", "reason": ""}, {"date": "2024-06-14", "action": "sell", "company": "LVMH", "price": 713.1, "cur": "EUR", "reason": ""}, {"date": "2024-06-13", "action": "sell", "company": "Hims & Hers", "price": 24.49, "cur": "USD", "reason": ""}, {"date": "2024-06-11", "action": "sell", "company": "BE Semiconductor", "price": 155.3, "cur": "EUR", "reason": ""}, {"date": "2024-05-09", "action": "buy", "company": "Duolingo", "price": 195.4, "cur": "USD", "reason": ""}, {"date": "2024-05-07", "action": "buy", "company": "Dino Polska", "price": 401.5, "cur": "PLN", "reason": ""}, {"date": "2024-04-10", "action": "buy", "company": "Service Corporation Intl.", "price": 70.02, "cur": "USD", "reason": ""}, {"date": "2024-03-18", "action": "buy", "company": "Nedap", "price": 68.2, "cur": "EUR", "reason": ""}, {"date": "2024-02-15", "action": "sell", "company": "PayPal", "price": 60.08, "cur": "USD", "reason": ""}, {"date": "2024-02-15", "action": "sell", "company": "Burberry", "price": 15.46, "cur": "EUR", "reason": ""}, {"date": "2024-02-12", "action": "buy", "company": "LVMH", "price": 773.24, "cur": "EUR", "reason": ""}, {"date": "2024-01-22", "action": "sell", "company": "Aalberts", "price": 36.94, "cur": "EUR", "reason": ""}, {"date": "2024-01-10", "action": "buy", "company": "Teqnion", "price": 220.5, "cur": "SEK", "reason": ""}, {"date": "2023-11-13", "action": "buy", "company": "Aalberts", "price": 34.06, "cur": "EUR", "reason": ""}, {"date": "2023-11-07", "action": "buy", "company": "Hims & Hers", "price": 7.05, "cur": "USD", "reason": ""}, {"date": "2023-09-29", "action": "buy", "company": "Otis Worldwide", "price": 80.7, "cur": "USD", "reason": ""}, {"date": "2023-09-29", "action": "sell", "company": "Nedap", "price": 58.0, "cur": "EUR", "reason": ""}, {"date": "2023-09-29", "action": "buy", "company": "Basic-Fit", "price": 27.0, "cur": "EUR", "reason": ""}, {"date": "2023-09-29", "action": "buy", "company": "Teqnion", "price": 222.0, "cur": "SEK", "reason": ""}, {"date": "2023-09-29", "action": "buy", "company": "Visa", "price": 232.0, "cur": "USD", "reason": ""}, {"date": "2023-09-29", "action": "sell", "company": "PayPal", "price": 59.2, "cur": "USD", "reason": ""}, {"date": "2023-09-28", "action": "buy", "company": "Dropbox", "price": 26.9, "cur": "USD", "reason": ""}, {"date": "2023-09-28", "action": "buy", "company": "Amazon", "price": 123.85, "cur": "USD", "reason": ""}, {"date": "2023-09-28", "action": "sell", "company": "Ebusco", "price": 4.6, "cur": "EUR", "reason": ""}, {"date": "2023-09-28", "action": "sell", "company": "VanEck Semiconductor ETF", "price": 25.16, "cur": "EUR", "reason": ""}, {"date": "2023-09-19", "action": "buy", "company": "Burberry", "price": 24.3, "cur": "EUR", "reason": ""}, {"date": "2023-09-07", "action": "buy", "company": "BE Semiconductor", "price": 103.95, "cur": "EUR", "reason": ""}, {"date": "2023-08-17", "action": "buy", "company": "VanEck Semiconductor ETF", "price": 25.05, "cur": "EUR", "reason": ""}, {"date": "2023-08-17", "action": "buy", "company": "Alfen", "price": 59.42, "cur": "EUR", "reason": ""}, {"date": "2023-08-17", "action": "buy", "company": "Nedap", "price": 58.8, "cur": "EUR", "reason": ""}, {"date": "2023-08-17", "action": "buy", "company": "Ebusco", "price": 7.58, "cur": "EUR", "reason": ""}, {"date": "2023-08-17", "action": "buy", "company": "Hims & Hers", "price": 6.89, "cur": "USD", "reason": ""}, {"date": "2023-08-15", "action": "buy", "company": "PayPal", "price": 60.02, "cur": "USD", "reason": ""}];
+
+/* Monthly returns: m = month, r = portfolio %, br = MSCI World %, i / b = index (start 100). */
+const PERF=[{"m": "2023-08", "r": -0.48, "i": 99.52, "b": 103.27, "br": 3.27}, {"m": "2023-09", "r": -10.2, "i": 89.37, "b": 101.63, "br": -1.58}, {"m": "2023-10", "r": -2.49, "i": 87.14, "b": 98.2, "br": -3.38}, {"m": "2023-11", "r": 15.63, "i": 100.76, "b": 103.63, "br": 5.54}, {"m": "2023-12", "r": 4.71, "i": 105.51, "b": 107.44, "br": 3.67}, {"m": "2024-01", "r": -0.41, "i": 105.07, "b": 111.65, "br": 3.92}, {"m": "2024-02", "r": 11.06, "i": 116.7, "b": 115.81, "br": 3.72}, {"m": "2024-03", "r": 3.41, "i": 120.68, "b": 120.13, "br": 3.73}, {"m": "2024-04", "r": -9.57, "i": 109.12, "b": 117.8, "br": -1.94}, {"m": "2024-05", "r": 11.15, "i": 121.29, "b": 119.06, "br": 1.07}, {"m": "2024-06", "r": 1.34, "i": 122.92, "b": 124.73, "br": 4.76}, {"m": "2024-07", "r": -2.02, "i": 120.44, "b": 125.11, "br": 0.31}, {"m": "2024-08", "r": -1.98, "i": 118.05, "b": 125.28, "br": 0.13}, {"m": "2024-09", "r": 8.69, "i": 128.31, "b": 126.97, "br": 1.35}, {"m": "2024-10", "r": 0.3, "i": 128.69, "b": 128.53, "br": 1.23}, {"m": "2024-11", "r": 16.89, "i": 150.43, "b": 138.23, "br": 7.54}, {"m": "2024-12", "r": -1.02, "i": 148.89, "b": 137.35, "br": -0.64}, {"m": "2025-01", "r": 15.1, "i": 171.38, "b": 142.6, "br": 3.82}, {"m": "2025-02", "r": 3.97, "i": 178.18, "b": 138.93, "br": -2.57}, {"m": "2025-03", "r": -10.43, "i": 159.59, "b": 127.82, "br": -7.99}, {"m": "2025-04", "r": 2.55, "i": 163.66, "b": 124.95, "br": -2.25}, {"m": "2025-05", "r": 21.21, "i": 198.37, "b": 132.91, "br": 6.37}, {"m": "2025-06", "r": -1.95, "i": 194.51, "b": 134.07, "br": 0.88}, {"m": "2025-07", "r": 9.36, "i": 212.71, "b": 140.45, "br": 4.76}, {"m": "2025-08", "r": -9.41, "i": 192.7, "b": 139.99, "br": -0.33}, {"m": "2025-09", "r": -1.66, "i": 189.5, "b": 143.5, "br": 2.5}, {"m": "2025-10", "r": 1.2, "i": 191.77, "b": 149.34, "br": 4.07}, {"m": "2025-11", "r": -5.92, "i": 180.42, "b": 149.17, "br": -0.11}, {"m": "2025-12", "r": 1.35, "i": 182.86, "b": 149.35, "br": 0.12}, {"m": "2026-01", "r": -8.14, "i": 167.97, "b": 150.17, "br": 0.55}, {"m": "2026-02", "r": -13.44, "i": 145.4, "b": 151.95, "br": 1.18}, {"m": "2026-03", "r": -1.01, "i": 143.93, "b": 144.56, "br": -4.86}, {"m": "2026-04", "r": 6.68, "i": 153.54, "b": 156.76, "br": 8.44}, {"m": "2026-05", "r": 4.17, "i": 159.93, "b": 165.12, "br": 5.34}, {"m": "2026-06", "r": 2.96, "i": 164.67, "b": 167.52, "br": 1.45}, {"m": "2026-07", "r": 10.03, "i": 181.19, "b": 166.32, "br": -0.72}, {"m": "2026-08", "r": 5.91, "i": 191.89, "b": 169.47, "br": 1.89}, {"m": "2026-09", "r": -8.28, "i": 176.0, "b": 172.63, "br": 1.86}, {"m": "2026-10", "r": 1.98, "i": 179.49, "b": 173.37, "br": 0.43}, {"m": "2026-11", "r": 2.42, "i": 183.84, "b": 171.97, "br": -0.81}, {"m": "2026-12", "r": 1.55, "i": 186.68, "b": 173.31, "br": 0.78}];
+const RISK={volP:22.9,volB:13.0,beta:0.81};
+
+const CV=[
+  ["Equity Research Analyst","Sustainable Dividends Value Fund, Amsterdam","Dec 2025 – now"],
+  ["Treasurer","Owners' association Park de Kotten, Enschede","Nov 2025 – now"],
+  ["Minor Economics & Business","Universidad Autónoma de Madrid","Sep 2026 – Jan 2027"],
+  ["BSc Industrial Engineering & Management","University of Twente","Sep 2024 – now"],
+  ["Business Administration (first year)","University of Amsterdam","2023 – 2024"]
+];
+
+/* ===================================================================== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const pct=(v,d=1,sign=true)=>(sign&&v>0?"+":"")+v.toFixed(d).replace("-","−")+"%";
+const cls=v=>v>=0?"pos":"neg";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDate=d=>{const [y,m,dd]=d.split("-");return `${+dd} ${MON[m-1]} ${y}`};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+
+document.title=`${FUND.name} · Steven Koppes`;
+$("fundName").textContent=FUND.name;
+$("heroLead").textContent=FUND.heroLead;
+$("stratIntro").textContent=FUND.strategyIntro;
+document.querySelectorAll(".asofTxt").forEach(e=>e.textContent="Data as of "+FUND.asOf);
+document.querySelectorAll(".legend span:first-child").forEach(e=>e.lastChild.textContent=FUND.name);
+
+/* ---- returns math ---- */
+const last=PERF[PERF.length-1];
+const yrsSince=(PERF.length-0.5)/12;
+const ann=i=>(Math.pow(i/100,1/yrsSince)-1)*100;
+const yearEnd={};PERF.forEach(p=>yearEnd[p.m.slice(0,4)]=p);
+const years=Object.keys(yearEnd).sort();
+const yearRet=years.map((y,k)=>{const prev=k?yearEnd[years[k-1]]:{i:100,b:100};const e=yearEnd[y];return {y,p:(e.i/prev.i-1)*100,b:(e.b/prev.b-1)*100,partial:k===0||k===years.length-1}});
+
+/* ---- home ---- */
+$("chipRet").textContent=pct(last.i-100);
+const ytd=yearRet[yearRet.length-1];
+$("homeKpis").innerHTML=[
+  [pct(last.i-100),"Return since inception"],
+  [pct(ann(last.i)),"Annualised return"],
+  [String(HOLDINGS.filter(h=>h.name!=="Cash").length),"Companies in the portfolio"],
+  [pct(HOLDINGS[0].w,1,false),"Largest position ("+HOLDINGS[0].name+")"]
+].map(([b,s])=>`<div class="kpi"><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+$("pillars").innerHTML=FUND.strategy.map(([h,p],i)=>`<div class="pillar"><div class="n">${i+1}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+$("terms").innerHTML=FUND.terms.map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join("");
+$("cv").innerHTML=CV.map(([t,o,w])=>`<div class="item"><div class="top"><h3>${esc(t)}</h3><span class="when">${esc(w)}</span></div><div class="org">${esc(o)}</div></div>`).join("");
+
+/* ---- portfolio ---- */
+const stocks=HOLDINGS.filter(h=>h.name!=="Cash");
+const maxW=Math.max(...stocks.map(h=>h.w));
+$("posList").innerHTML=stocks.map((h,i)=>`<div class="prow">
+  <div class="rk">${i+1}</div>
+  <div><h3>${esc(h.name)}</h3><div class="meta">${esc(h.country)} · ${esc(h.sector)} · held since ${esc(h.since)}</div><a class="case" href="#case-${slug(h.name)}">Investment case →</a></div>
+  <p>${esc(h.desc)}</p>
+  <div class="w"><b class="num">${h.w.toFixed(1)}%</b><div class="bar"><i style="width:${(h.w/maxW*100).toFixed(1)}%"></i></div></div>
+</div>`).join("");
+const top5=stocks.slice(0,5).reduce((a,h)=>a+h.w,0);
+const cash=HOLDINGS.find(h=>h.name==="Cash");
+const bySector={};stocks.forEach(h=>bySector[h.sector]=(bySector[h.sector]||0)+h.w);
+const byCountry={};stocks.forEach(h=>byCountry[h.region]=(byCountry[h.region]||0)+h.w);
+const rows=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b class="num">${v.toFixed(1)}%</b></div>`).join("");
+$("pfSide").innerHTML=`<h3>At a glance</h3>
+  <div class="row"><span>Positions</span><b>${stocks.length}</b></div>
+  <div class="row"><span>Top 5 weight</span><b class="num">${top5.toFixed(1)}%</b></div>
+  <div class="row"><span>Cash</span><b class="num">${cash?cash.w.toFixed(1):"0.0"}%</b></div>
+  <h3 style="margin-top:22px">By sector</h3>${rows(bySector)}
+  <h3 style="margin-top:22px">By region</h3>${rows(byCountry)}`;
+
+/* ---- cases ---- */
+const caseFor=n=>CASES[n];
+const drawCases=()=>{
+  $("casesGrid").innerHTML=stocks.map(h=>{const c=caseFor(h.name);return `<a class="card" href="#case-${slug(h.name)}" style="text-decoration:none">
+    <div class="thumb"><span class="st">${c?"Published":"Coming soon"}</span><b>${esc(h.name)}</b></div>
+    <div class="cm">${esc(h.sector)} · ${h.w.toFixed(1)}% of portfolio${c&&c.date?" · "+esc(c.date):""}</div>
+    <p>${esc(c&&c.thesis?c.thesis:h.desc)}</p></a>`}).join("");
+};
+const showCase=s=>{
+  const h=stocks.find(x=>slug(x.name)===s);
+  if(!h){$("casePage").hidden=true;$("casesGrid").hidden=false;return}
+  const c=caseFor(h.name);
+  const secs=c&&c.sections?c.sections:CASE_TEMPLATE.map(t=>[t,null]);
+  $("casePage").innerHTML=`<button class="back" type="button" id="caseBack">← All investment cases</button>
+    <span class="tag">Investment case</span><h1>${esc(h.name)}</h1>
+    <div class="case-meta"><span>${esc(h.sector)}</span><span>${esc(h.country)}</span><span>${h.w.toFixed(1)}% weight</span><span>Held since ${esc(h.since)}</span></div>
+    <p class="lede" style="margin-bottom:20px">${esc(c&&c.thesis?c.thesis:h.desc)}</p>
+    ${c&&c.pdf?`<p style="margin-bottom:20px"><a class="btn" href="${esc(c.pdf)}" target="_blank" rel="noopener">Download full case (PDF)</a></p>`:""}
+    ${secs.map(([t,ps])=>`<div class="case-sec"><h2>${esc(t)}</h2>${ps?ps.map(p=>`<p>${esc(p)}</p>`).join(""):`<p class="ph">To be published.</p>`}</div>`).join("")}`;
+  $("casesGrid").hidden=true;$("casePage").hidden=false;
+  $("caseBack").onclick=()=>{location.hash="#cases"};
+};
+drawCases();
+
+/* ---- transactions ---- */
+const txState={act:"all",year:"all",co:"all",tr:false};
+const yearsTx=[...new Set(TX.map(t=>t.date.slice(0,4)))].sort().reverse();
+$("txYear").innerHTML=`<option value="all">All years</option>`+yearsTx.map(y=>`<option>${y}</option>`).join("");
+const cos=[...new Set(TX.map(t=>t.company))].sort((a,b)=>a.localeCompare(b));
+$("txCo").innerHTML=`<option value="all">All companies</option>`+cos.map(c=>`<option>${esc(c)}</option>`).join("");
+const drawTx=()=>{
+  const f=TX.filter(t=>(txState.tr||!t.transfer)&&(txState.act==="all"||t.action===txState.act)&&(txState.year==="all"||t.date.startsWith(txState.year))&&(txState.co==="all"||t.company===txState.co));
+  $("txCount").textContent=`${f.length} transaction${f.length===1?"":"s"}`;
+  $("txList").innerHTML=f.map(t=>`<div class="tx${t.transfer?" tr":""}">
+    <div class="d">${fmtDate(t.date)}</div>
+    <div><span class="act ${t.action}">${t.action}</span></div>
+    <div><h3>${esc(t.company)}</h3><div class="why">${t.transfer?"Broker transfer – not an investment decision.":t.reason?esc(t.reason):'<span class="ph">Reasoning to be added.</span>'}</div></div>
+    <div class="px num">${t.price.toLocaleString("en-US",{maximumFractionDigits:2})} ${esc(t.cur)}</div></div>`).join("")||`<p class="ph">No transactions match these filters.</p>`;
+};
+$("txAct").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;txState.act=b.dataset.v;[...$("txAct").children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawTx()});
+$("txYear").onchange=e=>{txState.year=e.target.value;drawTx()};
+$("txCo").onchange=e=>{txState.co=e.target.value;drawTx()};
+$("txTr").onchange=e=>{txState.tr=e.target.checked;drawTx()};
+drawTx();
+
+/* ---- returns ---- */
+$("retKpis").innerHTML=[
+  [pct(last.i-100),"Since inception",`MSCI World ${pct(last.b-100)}`],
+  [pct(ann(last.i)),"Annualised",`MSCI World ${pct(ann(last.b))}`],
+  [pct(ytd.p),"Year to date",`MSCI World ${pct(ytd.b)}`],
+  [RISK.volP.toFixed(1)+"%","Volatility (annual)",`MSCI World ${RISK.volB.toFixed(1)}% · beta ${RISK.beta}`]
+].map(([b,s,sm])=>`<div class="kpi"><b class="num">${esc(b)}</b><span>${esc(s)}</span><small>${esc(sm)}</small></div>`).join("");
+$("yearTbl").innerHTML=`<thead><tr><th>Year</th><th>${esc(FUND.name)}</th><th>MSCI World</th><th>Difference</th></tr></thead><tbody>`+
+  yearRet.slice().reverse().map(r=>`<tr><td>${r.y}${r.partial?(r.y===years[0]?" <small style='color:var(--soft)'>(from Aug)</small>":" <small style='color:var(--soft)'>(YTD)</small>"):""}</td><td class="num ${cls(r.p)}">${pct(r.p)}</td><td class="num ${cls(r.b)}">${pct(r.b)}</td><td class="num ${cls(r.p-r.b)}">${pct(r.p-r.b)}</td></tr>`).join("")+`</tbody>`;
+/* monthly heat (diverging: green/red tint, neutral at 0) */
+const tint=v=>{const a=Math.min(Math.abs(v)/15,1)*0.55+0.06;return `background:color-mix(in srgb,var(${v>=0?"--up":"--down"}) ${Math.round(a*100)}%,transparent)`};
+const byYM={};PERF.forEach(p=>byYM[p.m]=p);
+$("heat").innerHTML=`<table><thead><tr><th>Year</th>${MON.map(m=>`<th>${m}</th>`).join("")}<th>Year</th></tr></thead><tbody>`+
+  years.slice().reverse().map(y=>`<tr><th>${y}</th>${MON.map((_,k)=>{const p=byYM[`${y}-${String(k+1).padStart(2,"0")}`];return p?`<td class="num" style="${tint(p.r)}" title="${MON[k]} ${y}: ${pct(p.r)} (MSCI World ${pct(p.br)})">${p.r.toFixed(1)}</td>`:"<td></td>"}).join("")}<td class="num ${cls(yearRet.find(r=>r.y===y).p)}"><b>${pct(yearRet.find(r=>r.y===y).p)}</b></td></tr>`).join("")+`</tbody></table>`;
+
+/* line chart */
+let range="all";
+const drawChart=()=>{
+  let pts=[{m:"start",i:100,b:100}].concat(PERF);
+  const n=pts.length;
+  if(range==="1y")pts=pts.slice(n-13);
+  else if(range==="3y")pts=pts.slice(Math.max(0,n-37));
+  else if(range==="ytd"){const y=last.m.slice(0,4);const k=pts.findIndex(p=>p.m.startsWith(y));pts=pts.slice(k-1)}
+  const b0=pts[0];
+  const S=pts.map((p,k)=>({m:k===0&&p.m==="start"?"2023-08-14":p.m,P:(p.i/b0.i-1)*100,B:(p.b/b0.b-1)*100}));
+  const W=900,H=380,L=52,R=110,T=16,Bm=34;
+  const vals=S.flatMap(s=>[s.P,s.B]);
+  let lo=Math.min(0,...vals),hi=Math.max(...vals);
+  const step=[5,10,20,25,50][[5,10,20,25,50].findIndex(s=>(hi-lo)/s<=7)]||50;
+  lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const x=k=>L+k*(W-L-R)/(S.length-1),y=v=>T+(hi-v)*(H-T-Bm)/(hi-lo);
+  let g="";
+  for(let v=lo;v<=hi;v+=step)g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" ${v===0?'style="stroke:var(--soft);stroke-opacity:.5"':""}/><text class="ax" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v>0?"+":""}${v}%</text>`;
+  const every=Math.ceil(S.length/8);
+  S.forEach((s,k)=>{if(k%every===0||k===S.length-1){const [yy,mm]=s.m.split("-");g+=`<text class="ax" x="${x(k)}" y="${H-10}" text-anchor="middle">${MON[mm-1]} '${yy.slice(2)}</text>`}});
+  const path=key=>S.map((s,k)=>`${k?"L":"M"}${x(k).toFixed(1)},${y(s[key]).toFixed(1)}`).join("");
+  const e=S[S.length-1];
+  let ly1=y(e.P),ly2=y(e.B);if(Math.abs(ly1-ly2)<20){const mid=(ly1+ly2)/2;if(ly1<ly2){ly1=mid-10;ly2=mid+10}else{ly1=mid+10;ly2=mid-10}}
+  g+=`<path d="${path("B")}" fill="none" stroke="var(--bench)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="${path("P")}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="${x(S.length-1)}" cy="${y(e.B)}" r="4" fill="var(--bench)" stroke="var(--card)" stroke-width="2"/>
+      <circle cx="${x(S.length-1)}" cy="${y(e.P)}" r="4" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/>
+      <text x="${W-R+10}" y="${ly1+4}" style="fill:var(--ink);font:600 13px Urbanist,sans-serif">${esc(FUND.name.split(" ")[0])} ${pct(e.P)}</text>
+      <text x="${W-R+10}" y="${ly2+4}" style="fill:var(--soft);font:600 13px Urbanist,sans-serif">MSCI W. ${pct(e.B)}</text>
+      <line id="xh" y1="${T}" y2="${H-Bm}" stroke="var(--soft)" stroke-dasharray="3 3" style="display:none"/>
+      <circle id="hp" r="5" fill="var(--acc)" stroke="var(--card)" stroke-width="2" style="display:none"/>
+      <circle id="hb" r="5" fill="var(--bench)" stroke="var(--card)" stroke-width="2" style="display:none"/>
+      <rect id="hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-Bm}" fill="transparent"/>`;
+  const box=$("chart");
+  box.querySelector("svg")?.remove();
+  box.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative return of ${esc(FUND.name)} versus MSCI World">${g}</svg>`);
+  const svg=box.querySelector("svg"),tip=$("tip");
+  const move=ev=>{
+    const r=svg.getBoundingClientRect();const sx=(ev.clientX-r.left)*W/r.width;
+    const k=Math.max(0,Math.min(S.length-1,Math.round((sx-L)/((W-L-R)/(S.length-1)))));const s=S[k];
+    const X=x(k);svg.querySelector("#xh").setAttribute("x1",X);svg.querySelector("#xh").setAttribute("x2",X);
+    [["#hp",s.P],["#hb",s.B]].forEach(([id,v])=>{const c=svg.querySelector(id);c.setAttribute("cx",X);c.setAttribute("cy",y(v));c.style.display=""});
+    svg.querySelector("#xh").style.display="";
+    const [yy,mm]=s.m.split("-");
+    tip.innerHTML=`<b>${k===0?"Start":"End of "+MON[mm-1]+" "+yy}</b><div><span>${esc(FUND.name)}</span><span class="num">${pct(s.P)}</span></div><div><span style="color:var(--soft)">MSCI World</span><span class="num">${pct(s.B)}</span></div>`;
+    tip.style.display="block";
+    const px=X*r.width/W;tip.style.left=Math.min(px+14,r.width-tip.offsetWidth)+"px";tip.style.top="10px";
+  };
+  const out=()=>{tip.style.display="none";["#xh","#hp","#hb"].forEach(id=>svg.querySelector(id).style.display="none")};
+  svg.querySelector("#hit").addEventListener("pointermove",move);
+  svg.querySelector("#hit").addEventListener("pointerleave",out);
+};
+$("range").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;range=b.dataset.v;[...$("range").children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawChart()});
+
+/* ---- router ---- */
+const route=()=>{
+  const hs=location.hash.slice(1)||"home";const [page,sub]=hs.startsWith("case-")?["cases",hs.slice(5)]:[hs,""];
+  const v=["home","portfolio","cases","transactions","returns"].includes(page)?page:"home";
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="cases")showCase(sub||"");
+  if(v==="returns")drawChart();
+  window.scrollTo({top:0,behavior:"instant"});
+};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
